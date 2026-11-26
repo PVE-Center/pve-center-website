@@ -127,6 +127,7 @@ export default defineConfig({
             items: [
               { text: 'Getting Started', link: '/guide/getting-started' },
               { text: 'Installation & Deployment', link: '/guide/installation' },
+              { text: 'Stremio All-in-One LXC', link: '/guide/stremio' },
               { text: 'Architecture & Security', link: '/guide/architecture' },
               { text: 'Multi-Platform Clients', link: '/guide/clients' },
             ],
@@ -196,6 +197,7 @@ export default defineConfig({
             items: [
               { text: 'Bien démarrer', link: '/fr/guide/getting-started' },
               { text: 'Installation & Déploiement', link: '/fr/guide/installation' },
+              { text: 'Stremio Tout-en-Un (LXC)', link: '/fr/guide/stremio' },
               { text: 'Architecture & Sécurité', link: '/fr/guide/architecture' },
               { text: 'Clients Multi-Plateformes', link: '/fr/guide/clients' },
             ],
