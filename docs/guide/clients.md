@@ -153,6 +153,18 @@ The shared client runtime (`pve-center-clients/src/lib/secureStorage.ts`, integr
 
 ---
 
+## Unified In-App Update Center (`/api/updates/*`) {#update-center}
+
+All PVE Command Center clients (embedded Web PWA, Apple SwiftUI across iOS/iPadOS/macOS/tvOS, Desktop Tauri v2, and Android Capacitor 8) include a centralized **Mises à jour** view backed by `POST /api/updates/check` and `POST /api/updates/run`:
+
+- **PVE Command Center**: Compares server version against GitHub Releases and triggers a detached self-update (`git pull --ff-only && docker compose up -d --build`) **last** so earlier updates finish safely before container restart; Desktop Tauri v2 also provides in-tab signed client self-updates.
+- **Proxmox VE Nodes**: Queries `/api2/json/nodes/{node}/apt/update` across cluster nodes and executes non-interactive `apt-get dist-upgrade` over an auto-generated Ed25519 SSH key (`config/id_ed25519_updates`).
+- **LXC Containers & QEMU VMs**: Auto-detects `apt-get`, `apk`, or `dnf` inside running LXC containers (`pct exec`) and QEMU VMs (via Proxmox QEMU Guest Agent `/agent/exec`).
+- **Docker Compose Stacks**: Auto-discovers running Compose projects (`com.docker.compose.project.working_dir`) plus configured `updates.docker_targets` in `config.yaml`, running `docker compose pull && docker compose up -d --remove-orphans`.
+- **Automatic Proxmox SSH Provisioning**: Fresh Proxmox LXC installations (`./install.sh`) automatically append the container's `id_ed25519_updates.pub` key to `/root/.ssh/authorized_keys` on the Proxmox host (existing setups can copy the 1-line command directly from the UI).
+
+---
+
 ## Automated Tag-Based Release Publishing (`v*` Tags) {#release-publishing}
 
 In [`PVE-Center/pve-center-clients`](https://github.com/PVE-Center/pve-center-clients), `.github/workflows/build-clients.yml` triggers on pushes/PRs to `main` and on version tags matching `v*` (for example `v1.0.0`):
