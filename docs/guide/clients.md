@@ -54,7 +54,7 @@ swift build
 ### App Store, APNs `.p8` & Sideloading
 
 - **Free Personal Apple Account**: `aps-environment` is intentionally **not forced** in `project.pbxproj`, so any developer can build and run on personal iOS/tvOS devices immediately using Automatic Signing, AltStore, **SideStore** (Wi-Fi auto-refresh), or Sideloadly.
-- **Paid Apple Developer Program ($99/year)**: Enable the **Push Notifications** capability in Xcode on target `PVECenter` (`io.ac.pvepanel.app`), create an APNs key (`AuthKey_<KEY_ID>.p8`), place it in `./config/AuthKey.p8` on your `pve-panel` server, and configure `notifications.apns` in `config/config.yaml`.
+- **Paid Apple Developer Program ($99/year)**: Enable the **Push Notifications** capability in Xcode on target `PVECenter` (`io.ac.pvepanel.app`), create an APNs key (`AuthKey_<KEY_ID>.p8`), place it in `./config/AuthKey.p8` on your `pve-panel` server, and configure `notifications.apns` in `config/config.yaml`. For TestFlight / App Store Connect CI automation (`ios-appstore.yml`), validate and upload your 8 GitHub Secrets in one command with `./scripts/prepare-appstore-secrets.sh --apply-gh PVE-Center/pve-center-apple`.
 
 ---
 
@@ -140,13 +140,16 @@ No separate build is required for browser access: `pve-panel` serves the compile
 
 ---
 
-## Encrypted Credential & Token Storage (`secureStorage.ts`) {#encrypted-storage}
+## Encrypted Credential & Token Storage (`secureStorage.ts`) & Auto-Updates {#encrypted-storage}
 
-The shared client runtime (`pve-center-clients/src/lib/secureStorage.ts`, integrated into `src/lib/apiClient.ts` and hydrated on boot via `ensureSecureStorageReady()`) protects persisted server URLs, Bearer API tokens (`pve_...`), and session JWTs at rest:
+The shared client runtime (`pve-center-clients/src/lib/secureStorage.ts`, integrated into `src/lib/apiClient.ts` and hydrated on boot via `ensureSecureStorageReady()`) protects persisted server URLs, Bearer API tokens (`pve_...`), and session JWTs at rest using a tiered vault:
 
-- **WebCrypto AES-256-GCM**: In secure contexts (`https://`, `localhost`, Tauri, Capacitor), values are encrypted using `window.crypto.subtle` (`AES-GCM`, 256-bit key with random 12-byte IV per write). A non-extractable `CryptoKey` is stored in IndexedDB (`pve_center_secure_keystore`), with an automatic PBKDF2-derived fallback key when IndexedDB is restricted.
-- **Automatic Plaintext Migration**: Existing unencrypted `localStorage` entries (`pve_panel_server_url`, `pve_panel_auth_token`) are decrypted/migrated transparently on startup without logging the user out.
-- **Plain HTTP LAN Fallback**: When `window.crypto.subtle` is unavailable (for example when opening the Web PWA directly over plain `http://192.168.x.x:8000` on a LAN), `secureStorage.ts` falls back synchronously and non-blockingly to an obfuscated payload format so local HTTP homelab access continues working reliably.
+- **Native OS Keyring on Desktop (`tauri-os-keychain`)**: Tauri v2 (`src-tauri/src/lib.rs` via pure-Rust `keyring` v3) stores secrets directly in **Windows Credential Manager**, **Linux Secret Service** (`libsecret` over D-Bus), or **macOS Keychain**. Headless Linux environments without a Secret Service daemon fall back cleanly to WebCrypto.
+- **Hardware-Backed `AndroidKeyStore` (`android-keystore`)**: On Capacitor 8 Android, `NativeKeystorePlugin.java` generates a non-exportable 256-bit AES-GCM key inside Android's hardware keystore and stores encrypted payloads in private `SharedPreferences`.
+- **WebCrypto AES-256-GCM**: In secure browser contexts (`https://`, `localhost`), values are encrypted using `window.crypto.subtle` (`AES-GCM`, 256-bit key stored in IndexedDB `pve_center_secure_keystore`, with PBKDF2 fallback).
+- **Automatic Plaintext & Legacy Migration**: Existing `localStorage` entries (`pve_panel_server_url`, `pve_panel_auth_token`) are transparently decrypted and promoted into the active native vault on startup.
+- **Plain HTTP LAN Fallback**: When accessing the Web PWA over plain `http://192.168.x.x:8000` on a LAN, `secureStorage.ts` falls back synchronously to an obfuscated payload format so local HTTP homelab access continues working reliably.
+- **Signed Desktop Auto-Updates (`tauri-plugin-updater`)**: Tauri v2 checks `https://github.com/PVE-Center/pve-center-clients/releases/latest/download/latest.json` from the Server Configuration modal (`src/lib/updater.ts`). Maintainers can generate and configure updater signing keys with `./scripts/setup-updater-keys.sh`.
 
 ---
 

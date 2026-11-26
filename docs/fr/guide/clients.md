@@ -54,7 +54,7 @@ swift build
 ### App Store, APNs `.p8` & Sideloading
 
 - **Compte Apple gratuit (Personal Team)** : `aps-environment` n’est **pas forcé** dans `project.pbxproj`, permettant à quiconque de compiler et installer l’application sur ses appareils personnels via Signature Automatique Xcode, AltStore, **SideStore** (renouvellement auto en Wi-Fi) ou Sideloadly.
-- **Apple Developer Program (99 $/an)** : ajoutez la capability **Push Notifications** dans Xcode sur la cible `PVECenter` (`io.ac.pvepanel.app`), générez une clé APNs (`AuthKey_<KEY_ID>.p8`), copiez-la dans `./config/AuthKey.p8` sur le serveur `pve-panel` et activez `notifications.apns` dans `config/config.yaml`.
+- **Apple Developer Program (99 $/an)** : ajoutez la capability **Push Notifications** dans Xcode sur la cible `PVECenter` (`io.ac.pvepanel.app`), générez une clé APNs (`AuthKey_<KEY_ID>.p8`), copiez-la dans `./config/AuthKey.p8` sur le serveur `pve-panel` et activez `notifications.apns` dans `config/config.yaml`. Pour automatiser TestFlight / App Store Connect (`ios-appstore.yml`), validez et poussez vos 8 secrets GitHub en une commande avec `./scripts/prepare-appstore-secrets.sh --apply-gh PVE-Center/pve-center-apple`.
 
 ---
 
@@ -140,13 +140,16 @@ Aucune compilation séparée n’est requise : `pve-panel` sert directement la P
 
 ---
 
-## Stockage Chiffré des Jetons (`secureStorage.ts`) {#encrypted-storage}
+## Trousseau Natif OS, Stockage Chiffré & Mises à Jour (`secureStorage.ts`) {#encrypted-storage}
 
-Le cœur client partagé (`pve-center-clients/src/lib/secureStorage.ts`, intégré dans `src/lib/apiClient.ts` et préchargé au démarrage via `ensureSecureStorageReady()`) protège au repos l’URL du serveur, les jetons API Bearer (`pve_...`) et les JWT de session :
+Le cœur client partagé (`pve-center-clients/src/lib/secureStorage.ts`, intégré dans `src/lib/apiClient.ts` et préchargé au démarrage via `ensureSecureStorageReady()`) protège au repos l’URL du serveur, les jetons API Bearer (`pve_...`) et les JWT de session selon une hiérarchie multi-niveaux :
 
-- **WebCrypto AES-256-GCM** : en contexte sécurisé (`https://`, `localhost`, Tauri, Capacitor), les données sont chiffrées via `window.crypto.subtle` (`AES-GCM` 256 bits avec IV aléatoire de 12 octets par écriture). Une clé `CryptoKey` non extractible est stockée dans IndexedDB (`pve_center_secure_keystore`), avec repli automatique sur une clé dérivée PBKDF2 si IndexedDB est indisponible.
-- **Migration transparente depuis le clair** : les anciennes entrées `localStorage` en clair (`pve_panel_server_url`, `pve_panel_auth_token`) sont automatiquement chiffrées au démarrage sans déconnecter l’utilisateur.
-- **Repli non bloquant en HTTP LAN** : lorsque `window.crypto.subtle` est indisponible (accès direct à la PWA Web sur `http://192.168.x.x:8000` en réseau local), `secureStorage.ts` bascule sans blocage sur un format obfusqué synchrone afin de préserver l’accès LAN HTTP.
+- **Trousseau OS natif Desktop (`tauri-os-keychain`)** : Tauri v2 (`src-tauri/src/lib.rs` via `keyring` v3 pur Rust) stocke les identifiants dans **Windows Credential Manager**, **Linux Secret Service** (`libsecret` via D-Bus) ou le **Trousseau macOS**. Un environnement Linux headless sans démon Secret Service bascule proprement vers WebCrypto.
+- **Android Keystore matériel (`android-keystore`)** : sous Android Capacitor 8, `NativeKeystorePlugin.java` génère une clé AES-GCM 256 bits non exportable dans `AndroidKeyStore` et chiffre les secrets dans `SharedPreferences` privé.
+- **WebCrypto AES-256-GCM** : en contexte navigateur sécurisé (`https://`, `localhost`), les données sont chiffrées via `window.crypto.subtle` avec clé non extractible dans IndexedDB (`pve_center_secure_keystore`) et repli PBKDF2.
+- **Migration transparente** : les anciennes entrées `localStorage` sont automatiquement déchiffrées et promues dans le trousseau natif actif au démarrage.
+- **Repli HTTP LAN** : sur une PWA ouverte directement en `http://192.168.x.x:8000`, `secureStorage.ts` bascule sans blocage sur un format obfusqué synchrone.
+- **Mises à jour Desktop signées (`tauri-plugin-updater`)** : le client Tauri vérifie `https://github.com/PVE-Center/pve-center-clients/releases/latest/download/latest.json` depuis le panneau *Connexion Serveur* (`src/lib/updater.ts`). Les mainteneurs peuvent générer les clés de signature via `./scripts/setup-updater-keys.sh`.
 
 ---
 
