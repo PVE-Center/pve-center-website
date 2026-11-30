@@ -1,0 +1,345 @@
+{
+ "categories": [
+  "Médias",
+  "Téléchargements",
+  "Photos & fichiers",
+  "Réseau & DNS",
+  "Sécurité & accès",
+  "Supervision",
+  "Domotique",
+  "Développement",
+  "Bases de données",
+  "Infrastructure",
+  "Productivité & jeux"
+ ],
+ "apps": [
+  {
+   "name": "Jellyfin",
+   "category": "Médias"
+  },
+  {
+   "name": "Plex",
+   "category": "Médias"
+  },
+  {
+   "name": "Emby",
+   "category": "Médias"
+  },
+  {
+   "name": "Jellyseerr",
+   "category": "Médias"
+  },
+  {
+   "name": "Overseerr",
+   "category": "Médias"
+  },
+  {
+   "name": "Stremio",
+   "category": "Médias"
+  },
+  {
+   "name": "Navidrome",
+   "category": "Médias"
+  },
+  {
+   "name": "Audiobookshelf",
+   "category": "Médias"
+  },
+  {
+   "name": "Kavita",
+   "category": "Médias"
+  },
+  {
+   "name": "Tautulli",
+   "category": "Médias"
+  },
+  {
+   "name": "Radarr",
+   "category": "Téléchargements"
+  },
+  {
+   "name": "Sonarr",
+   "category": "Téléchargements"
+  },
+  {
+   "name": "Lidarr",
+   "category": "Téléchargements"
+  },
+  {
+   "name": "Readarr",
+   "category": "Téléchargements"
+  },
+  {
+   "name": "Prowlarr",
+   "category": "Téléchargements"
+  },
+  {
+   "name": "Bazarr",
+   "category": "Téléchargements"
+  },
+  {
+   "name": "qBittorrent",
+   "category": "Téléchargements"
+  },
+  {
+   "name": "Transmission",
+   "category": "Téléchargements"
+  },
+  {
+   "name": "SABnzbd",
+   "category": "Téléchargements"
+  },
+  {
+   "name": "NZBGet",
+   "category": "Téléchargements"
+  },
+  {
+   "name": "Immich",
+   "category": "Photos & fichiers"
+  },
+  {
+   "name": "Nextcloud",
+   "category": "Photos & fichiers"
+  },
+  {
+   "name": "PhotoPrism",
+   "category": "Photos & fichiers"
+  },
+  {
+   "name": "Paperless-ngx",
+   "category": "Photos & fichiers"
+  },
+  {
+   "name": "Syncthing",
+   "category": "Photos & fichiers"
+  },
+  {
+   "name": "File Browser",
+   "category": "Photos & fichiers"
+  },
+  {
+   "name": "Seafile",
+   "category": "Photos & fichiers"
+  },
+  {
+   "name": "AdGuard Home",
+   "category": "Réseau & DNS"
+  },
+  {
+   "name": "Pi-hole",
+   "category": "Réseau & DNS"
+  },
+  {
+   "name": "Nginx Proxy Manager",
+   "category": "Réseau & DNS"
+  },
+  {
+   "name": "Traefik",
+   "category": "Réseau & DNS"
+  },
+  {
+   "name": "Zoraxy",
+   "category": "Réseau & DNS"
+  },
+  {
+   "name": "WireGuard (wg-easy)",
+   "category": "Réseau & DNS"
+  },
+  {
+   "name": "Technitium DNS",
+   "category": "Réseau & DNS"
+  },
+  {
+   "name": "Unbound",
+   "category": "Réseau & DNS"
+  },
+  {
+   "name": "UniFi Network",
+   "category": "Réseau & DNS"
+  },
+  {
+   "name": "OPNsense / pfSense",
+   "category": "Réseau & DNS"
+  },
+  {
+   "name": "Freebox OS",
+   "category": "Réseau & DNS"
+  },
+  {
+   "name": "Vaultwarden",
+   "category": "Sécurité & accès"
+  },
+  {
+   "name": "Authentik",
+   "category": "Sécurité & accès"
+  },
+  {
+   "name": "Authelia",
+   "category": "Sécurité & accès"
+  },
+  {
+   "name": "Keycloak",
+   "category": "Sécurité & accès"
+  },
+  {
+   "name": "CrowdSec",
+   "category": "Sécurité & accès"
+  },
+  {
+   "name": "Uptime Kuma",
+   "category": "Supervision"
+  },
+  {
+   "name": "Grafana",
+   "category": "Supervision"
+  },
+  {
+   "name": "Prometheus",
+   "category": "Supervision"
+  },
+  {
+   "name": "Netdata",
+   "category": "Supervision"
+  },
+  {
+   "name": "Portainer",
+   "category": "Supervision"
+  },
+  {
+   "name": "Dozzle",
+   "category": "Supervision"
+  },
+  {
+   "name": "Glances",
+   "category": "Supervision"
+  },
+  {
+   "name": "Homepage",
+   "category": "Supervision"
+  },
+  {
+   "name": "Homarr",
+   "category": "Supervision"
+  },
+  {
+   "name": "Home Assistant",
+   "category": "Domotique"
+  },
+  {
+   "name": "Node-RED",
+   "category": "Domotique"
+  },
+  {
+   "name": "Zigbee2MQTT",
+   "category": "Domotique"
+  },
+  {
+   "name": "Mosquitto (MQTT)",
+   "category": "Domotique"
+  },
+  {
+   "name": "ESPHome",
+   "category": "Domotique"
+  },
+  {
+   "name": "Frigate",
+   "category": "Domotique"
+  },
+  {
+   "name": "Gitea",
+   "category": "Développement"
+  },
+  {
+   "name": "Forgejo",
+   "category": "Développement"
+  },
+  {
+   "name": "GitLab",
+   "category": "Développement"
+  },
+  {
+   "name": "code-server",
+   "category": "Développement"
+  },
+  {
+   "name": "Jenkins",
+   "category": "Développement"
+  },
+  {
+   "name": "PostgreSQL",
+   "category": "Bases de données"
+  },
+  {
+   "name": "MariaDB / MySQL",
+   "category": "Bases de données"
+  },
+  {
+   "name": "Redis",
+   "category": "Bases de données"
+  },
+  {
+   "name": "MongoDB",
+   "category": "Bases de données"
+  },
+  {
+   "name": "InfluxDB",
+   "category": "Bases de données"
+  },
+  {
+   "name": "Proxmox VE",
+   "category": "Infrastructure"
+  },
+  {
+   "name": "Proxmox Backup Server",
+   "category": "Infrastructure"
+  },
+  {
+   "name": "TrueNAS",
+   "category": "Infrastructure"
+  },
+  {
+   "name": "Synology DSM",
+   "category": "Infrastructure"
+  },
+  {
+   "name": "Unraid",
+   "category": "Infrastructure"
+  },
+  {
+   "name": "Serveur SSH",
+   "category": "Infrastructure"
+  },
+  {
+   "name": "Machine (ping)",
+   "category": "Infrastructure"
+  },
+  {
+   "name": "Tâche planifiée (heartbeat)",
+   "category": "Infrastructure"
+  },
+  {
+   "name": "Pelican Panel",
+   "category": "Productivité & jeux"
+  },
+  {
+   "name": "Serveur Minecraft",
+   "category": "Productivité & jeux"
+  },
+  {
+   "name": "Mealie",
+   "category": "Productivité & jeux"
+  },
+  {
+   "name": "Stirling PDF",
+   "category": "Productivité & jeux"
+  },
+  {
+   "name": "Actual Budget",
+   "category": "Productivité & jeux"
+  },
+  {
+   "name": "Vikunja",
+   "category": "Productivité & jeux"
+  }
+ ]
+}

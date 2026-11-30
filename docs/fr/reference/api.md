@@ -119,6 +119,10 @@ Valeurs de `type` émises : `ping`, `config_reloaded`, `service_status_changed`,
 | `GET` | `/api/pve/nodes` | Liste les nœuds du cluster Proxmox VE avec `status`, `online`, `cpu_pct`, `mem_pct` et `uptime`. |
 | `GET` | `/api/pve/overview` | Optionnel `?node=<nom> \| * \| all` : agrège métriques d’un nœud ou du cluster multi-nœuds, bascule automatique (`failover_active`), stockages, LXC, VMs QEMU, disques SMART et points `/host_mnt`. |
 | `POST` | `/api/pve/{vm_type}/{vmid}/{action}` | Optionnel `?node=<nom>` ; exécute `start`, `stop`, `reboot` ou `shutdown` sur `vm_type` (`lxc` \| `qemu`). Refuse l’arrêt si `vmid == panel_self_vmid`. |
+| `GET` | `/api/pve/rrd` | `?node=<nom> \| * \| all`, `?timeframe=hour \| day \| week \| month \| year` : historique CPU, mémoire et réseau (240 points max ; moyenne/somme sur le cluster pour `*`). |
+| `GET` | `/api/pve/{vm_type}/{vmid}/detail` | Fiche invité : état, résumé de configuration (IP, montages, réseau), historique RRD, snapshots, sauvegardes des stockages `backup`, tâches récentes et URL de la console Proxmox. |
+| `POST` | `/api/pve/{vm_type}/{vmid}/snapshots` | Corps `{name, description?, vmstate?}` ; nécessite le privilège Proxmox `VM.Snapshot`. |
+| `POST` | `/api/pve/{vm_type}/{vmid}/snapshots/{name}/rollback` | Restaure un snapshot ; refusé pour `panel_self_vmid` ; nécessite `VM.Snapshot.Rollback`. |
 
 ---
 
@@ -147,6 +151,8 @@ Valeurs de `type` émises : `ping`, `config_reloaded`, `service_status_changed`,
 | `DELETE` | `/api/custom-services/{service_id}` | Supprime un service personnalisé de `config.yaml`. |
 | `POST` | `/api/custom-services/{service_id}/test` | Exécute une sonde à blanc sur la configuration enregistrée ou un payload non sauvegardé. |
 | `POST` | `/api/custom-services/{service_id}/webhook` | Point d’ingestion push (`status`: `up \| degraded \| down`, `message`, `ttl_seconds`, `metrics`), met à jour `StateStore` et déclenche `AlertEngine.evaluate_service()`. |
+
+Les services personnalisés et catégorisés acceptent `guest_vmid`, `guest_type` (`lxc` \| `qemu`) et `guest_node` pour lier un service à l’invité Proxmox qui l’héberge (`guest_vmid: null` ou `0` retire le lien).
 
 ---
 

@@ -28,14 +28,14 @@ export default defineConfig({
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/pve-center-website/icon.svg' }],
     ['link', { rel: 'apple-touch-icon', href: '/pve-center-website/apple-touch-icon.png' }],
-    ['meta', { name: 'theme-color', content: '#030816' }],
+    ['meta', { name: 'theme-color', content: '#0b0d10' }],
     ['meta', { property: 'og:title', content: 'PVE Command Center' }],
     [
       'meta',
       {
         property: 'og:description',
         content:
-          'FastAPI declarative server, React 19 Liquid Glass PWA, native Apple Swift 6 apps, and Windows/Linux/Android clients.',
+          'Monitor Proxmox VE nodes, guests, disks and homelab services, with alerts and apps for web, iPhone, Mac, Apple TV, Windows, Linux and Android.',
       },
     ],
   ],

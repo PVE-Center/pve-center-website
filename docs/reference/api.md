@@ -119,6 +119,10 @@ Supported event `type` values: `ping`, `config_reloaded`, `service_status_change
 | `GET` | `/api/pve/nodes` | Lists all Proxmox VE cluster nodes with `status`, `online`, `cpu_pct`, `mem_pct`, and `uptime`. |
 | `GET` | `/api/pve/overview` | Optional `?node=<name> \| * \| all`: fetches Proxmox node or multi-node cluster metrics, automatic failover state (`failover_active`), storage pools, LXCs, QEMU VMs, SMART disks, and `/host_mnt` mounts. |
 | `POST` | `/api/pve/{vm_type}/{vmid}/{action}` | Optional `?node=<name>`; executes `start`, `stop`, `reboot`, or `shutdown` on `vm_type` (`lxc` \| `qemu`). Blocks destructive actions when `vmid == panel_self_vmid`. |
+| `GET` | `/api/pve/rrd` | `?node=<name> \| * \| all`, `?timeframe=hour \| day \| week \| month \| year`: CPU, memory and network history (at most 240 points; averaged/summed across the cluster for `*`). |
+| `GET` | `/api/pve/{vm_type}/{vmid}/detail` | Guest sheet: status, configuration summary (IP, mounts, network), RRD history, snapshots, `backup` storage contents, recent tasks and Proxmox console URL. |
+| `POST` | `/api/pve/{vm_type}/{vmid}/snapshots` | Body `{name, description?, vmstate?}`; requires the Proxmox `VM.Snapshot` privilege. |
+| `POST` | `/api/pve/{vm_type}/{vmid}/snapshots/{name}/rollback` | Rolls back to a snapshot; refused for `panel_self_vmid`; requires `VM.Snapshot.Rollback`. |
 
 ---
 
@@ -147,6 +151,8 @@ Supported event `type` values: `ping`, `config_reloaded`, `service_status_change
 | `DELETE` | `/api/custom-services/{service_id}` | Deletes a custom service from `config.yaml`. |
 | `POST` | `/api/custom-services/{service_id}/test` | Executes a live dry-run probe on saved config or unsaved override payload. |
 | `POST` | `/api/custom-services/{service_id}/webhook` | Public heartbeat ingest (`status`: `up \| degraded \| down`, `message`, `ttl_seconds`, `metrics`), updates `StateStore` and triggers `AlertEngine.evaluate_service()`. |
+
+Custom and categorized services accept `guest_vmid`, `guest_type` (`lxc` \| `qemu`) and `guest_node` to link a service to the Proxmox guest hosting it (`guest_vmid: null` or `0` removes the link).
 
 ---
 
