@@ -1,6 +1,6 @@
 # Architecture & Sécurité
 
-PVE Command Center sépare son **plan de contrôle FastAPI** (`pve-panel`) de son interface **Web PWA**, de ses **applications Apple natives Swift 6** et de ses **clients Tauri / Capacitor** via des APIs REST typées, des flux temps réel WebSocket/SSE et des annonces Bonjour mDNS.
+PVE Center sépare son **plan de contrôle FastAPI** (`pve-panel`) de son interface **Web PWA**, de ses **applications Apple natives Swift 6** et de ses **clients Tauri / Capacitor** via des APIs REST typées, des flux temps réel WebSocket/SSE et des annonces Bonjour mDNS.
 
 ## Topologie du système
 

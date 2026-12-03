@@ -18,7 +18,7 @@ const desktopSvg =
 
 export default defineConfig({
   base: '/pve-center-website/',
-  title: 'PVE Command Center',
+  title: 'PVE Center',
   description:
     'Real-time cockpit for Proxmox VE, SMART/MergerFS storage, homelab services, and multi-channel alerting.',
   appearance: 'dark',
@@ -28,8 +28,10 @@ export default defineConfig({
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/pve-center-website/icon.svg' }],
     ['link', { rel: 'apple-touch-icon', href: '/pve-center-website/apple-touch-icon.png' }],
-    ['meta', { name: 'theme-color', content: '#0b0d10' }],
-    ['meta', { property: 'og:title', content: 'PVE Command Center' }],
+    ['meta', { name: 'theme-color', content: '#0b0e14' }],
+    ['meta', { property: 'og:image', content: 'https://pve-center.github.io/pve-center-website/og-image.png' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { property: 'og:title', content: 'PVE Center' }],
     [
       'meta',
       {
@@ -41,7 +43,7 @@ export default defineConfig({
   ],
 
   themeConfig: {
-    logo: '/icon-192.png',
+    logo: { light: '/mark-light.svg', dark: '/mark-dark.svg', alt: 'PVE Center' },
     siteTitle: 'PVE Center',
 
     search: {
@@ -155,7 +157,7 @@ export default defineConfig({
         footer: {
           message:
             'Released under the <a href="https://github.com/PVE-Center/pve-center-website/blob/main/LICENSE">MIT License</a>. Part of the PVE-Center ecosystem.',
-          copyright: 'Copyright © 2026 PVE Command Center Contributors',
+          copyright: 'Copyright © 2026 PVE Center Contributors',
         },
       },
     },
@@ -164,7 +166,7 @@ export default defineConfig({
       label: 'Français',
       lang: 'fr-FR',
       link: '/fr/',
-      title: 'PVE Command Center',
+      title: 'PVE Center',
       description:
         'Cockpit temps réel pour Proxmox VE, stockage SMART/MergerFS, services homelab et alertes multi-canaux.',
       themeConfig: {
@@ -234,7 +236,7 @@ export default defineConfig({
         footer: {
           message:
             'Distribué sous <a href="https://github.com/PVE-Center/pve-center-website/blob/main/LICENSE">licence MIT</a>. Écosystème open-source PVE-Center.',
-          copyright: 'Copyright © 2026 PVE Command Center Contributors',
+          copyright: 'Copyright © 2026 PVE Center Contributors',
         },
       },
     },

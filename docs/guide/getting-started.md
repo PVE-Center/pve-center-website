@@ -1,6 +1,6 @@
 # Getting Started
 
-**PVE Command Center** (**PVE Center**) is a real-time operations cockpit for **Proxmox VE**, **SMART / MergerFS disk arrays**, **media & \*arr stacks**, **custom service monitoring**, and **multi-channel alerting** — built around a lightweight FastAPI server and native multi-platform clients.
+**PVE Center** (**PVE Center**) is a real-time operations cockpit for **Proxmox VE**, **SMART / MergerFS disk arrays**, **media & \*arr stacks**, **custom service monitoring**, and **multi-channel alerting** — built around a lightweight FastAPI server and native multi-platform clients.
 
 ## Key Capabilities
 
@@ -13,14 +13,14 @@
 
 ## The 4-Repository Ecosystem
 
-PVE Command Center is organized into four focused open-source repositories under the MIT License:
+PVE Center is organized into four focused open-source repositories under the MIT License:
 
 | Repository | Purpose | Tech Stack |
 |---|---|---|
 | [`PVE-Center/pve-panel`](https://github.com/PVE-Center/pve-panel) | Core server, embedded Web PWA, Docker image, and automated Proxmox LXC installer | Python 3.12, FastAPI, SQLite WAL, React 19, Vite 6, Tailwind CSS |
 | [`PVE-Center/pve-center-apple`](https://github.com/PVE-Center/pve-center-apple) | Native Apple universal app for iPhone, iPad, Mac, and Apple TV (`tvOS 27.0`) | Swift 6, SwiftUI, SwiftData, Keychain, Swift Charts, CryptoKit, Network.framework |
 | [`PVE-Center/pve-center-clients`](https://github.com/PVE-Center/pve-center-clients) | Native desktop & Android clients built from the React 19 UI | Tauri v2 (Rust + System Tray) for Windows/Linux, Capacitor 8 for Android |
-| [`PVE-Center/pve-center-website`](https://github.com/PVE-Center/pve-center-website) | Official showcase, download hub, and bilingual EN/FR documentation portal | VitePress 1.x, Vue 3, Liquid Glass CSS |
+| [`PVE-Center/pve-center-website`](https://github.com/PVE-Center/pve-center-website) | Official showcase, download hub, and bilingual EN/FR documentation portal | VitePress 1.x, Vue 3, IBM Plex |
 
 ## Prerequisites
 

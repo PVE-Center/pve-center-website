@@ -1,6 +1,6 @@
 # API Reference (REST, WebSocket & SSE)
 
-PVE Command Center exposes a typed FastAPI REST API alongside real-time **WebSocket** and **Server-Sent Events (SSE)** streams on port `8000` (or HTTPS via Tailscale Serve).
+PVE Center exposes a typed FastAPI REST API alongside real-time **WebSocket** and **Server-Sent Events (SSE)** streams on port `8000` (or HTTPS via Tailscale Serve).
 
 ## Authentication & Headers
 

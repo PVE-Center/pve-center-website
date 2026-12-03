@@ -1,6 +1,6 @@
 # Configuration, Probes & Notifications
 
-PVE Command Center stores its declarative configuration in `config/config.yaml` (mounted to `/app/config/config.yaml` in Docker). A complete annotated reference lives in [`config/config.example.yaml`](https://github.com/PVE-Center/pve-panel/blob/main/config/config.example.yaml).
+PVE Center stores its declarative configuration in `config/config.yaml` (mounted to `/app/config/config.yaml` in Docker). A complete annotated reference lives in [`config/config.example.yaml`](https://github.com/PVE-Center/pve-panel/blob/main/config/config.example.yaml).
 
 ## Declarative `config.yaml` Features
 
@@ -33,12 +33,12 @@ PVE Command Center stores its declarative configuration in `config/config.yaml` 
 ```yaml
 server:
   id: "00000000-0000-4000-8000-000000000001"
-  name: "PVE Command Center"
+  name: "PVE Center"
   listen_host: "0.0.0.0"
   listen_port: 8000
   public_url: "https://pve-panel.example.ts.net"
   mdns_enabled: true
-  mdns_service_name: "PVE Command Center"
+  mdns_service_name: "PVE Center"
   mdns_service_type: "_pvecenter._tcp.local."
   refresh_interval_seconds: 5
 ```

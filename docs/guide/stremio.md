@@ -65,7 +65,7 @@ Set `SERVER_URL=https://stremio.example.com/` in `/opt/stremio/.env` and restart
 
 ---
 
-## 3. PVE Command Center Integration
+## 3. PVE Center Integration
 
 1. **Live Telemetry Widget**: In **Setup Wizard → Media**, enter your internal Stremio URL (`http://<LXC_IP>:8080`) plus your Basic Auth username and password, then click **Test**.
 2. **Services Card**: Add or edit a service card in `Médias & Streaming` with icon `stremio`, widget `stremio`, and your HTTPS URL (`https://stremio.example.com`).

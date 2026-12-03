@@ -1,31 +1,39 @@
 /*
- * PVE Center — thème du site, aligné sur la direction « Console sobre » de l'application :
- * surfaces opaques, bordures fines, couleur réservée à l'accent et aux statuts.
+ * PVE Center — thème du site, charte « Lames ».
+ * Encre #0B0E14, papier #F6F7F9, bleu #3B76FF (#2459E0 sur fond clair et pour les boutons),
+ * voyant vert #46E08A. IBM Plex Sans pour le texte, IBM Plex Mono pour les données.
+ * Surfaces opaques, bordures fines, couleur réservée à l'accent et aux statuts.
  */
 
 :root {
-  --pve-accent: #2f6feb;
-  --pve-accent-strong: #2458c8;
-  --pve-accent-soft: rgba(79, 140, 255, 0.12);
+  --pve-ink: #0b0e14;
+  --pve-blue: #3b76ff;
+  --pve-blue-deep: #2459e0;
+  --pve-blue-deeper: #1c48bd;
+  --pve-dot: #46e08a;
+
+  --pve-accent: var(--pve-blue-deep);
+  --pve-accent-strong: var(--pve-blue-deeper);
+  --pve-accent-soft: rgba(59, 118, 255, 0.1);
   --pve-ok: #15803d;
   --pve-warn: #a14a05;
   --pve-crit: #b91c1c;
 
-  --pve-bg: #f7f8fa;
+  --pve-bg: #f6f7f9;
   --pve-surface: #ffffff;
-  --pve-surface-2: #eef0f3;
-  --pve-border: #e3e6eb;
-  --pve-text: #0f1419;
-  --pve-muted: #5b6470;
-  --pve-shadow: 0 24px 60px -24px rgba(15, 20, 25, 0.25);
+  --pve-surface-2: #eceef2;
+  --pve-border: #e0e4ea;
+  --pve-text: #0b0e14;
+  --pve-muted: #566073;
+  --pve-shadow: 0 24px 60px -24px rgba(11, 14, 20, 0.25);
 
   --vp-c-brand-1: var(--pve-accent);
   --vp-c-brand-2: var(--pve-accent-strong);
-  --vp-c-brand-3: var(--pve-accent);
+  --vp-c-brand-3: var(--pve-blue-deep);
   --vp-c-brand-soft: var(--pve-accent-soft);
 
   --vp-c-bg: var(--pve-bg);
-  --vp-c-bg-alt: #f1f3f6;
+  --vp-c-bg-alt: #eff1f4;
   --vp-c-bg-elv: var(--pve-surface);
   --vp-c-bg-soft: var(--pve-surface-2);
   --vp-c-divider: var(--pve-border);
@@ -33,14 +41,14 @@
   --vp-c-text-1: var(--pve-text);
   --vp-c-text-2: var(--pve-muted);
 
-  --vp-font-family-base: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
-  --vp-font-family-mono: 'Geist Mono', 'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+  --vp-font-family-base: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+  --vp-font-family-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  --vp-button-brand-bg: var(--pve-text);
-  --vp-button-brand-border: var(--pve-text);
+  --vp-button-brand-bg: var(--pve-blue-deep);
+  --vp-button-brand-border: var(--pve-blue-deep);
   --vp-button-brand-text: #ffffff;
-  --vp-button-brand-hover-bg: #2a3038;
-  --vp-button-brand-hover-border: #2a3038;
+  --vp-button-brand-hover-bg: var(--pve-blue-deeper);
+  --vp-button-brand-hover-border: var(--pve-blue-deeper);
   --vp-button-brand-hover-text: #ffffff;
   --vp-button-alt-bg: var(--pve-surface);
   --vp-button-alt-border: var(--pve-border);
@@ -53,26 +61,35 @@
 }
 
 .dark {
-  --pve-accent: #4f8cff;
-  --pve-accent-strong: #73a4ff;
-  --pve-accent-soft: rgba(79, 140, 255, 0.16);
-  --pve-ok: #4ade80;
+  --pve-accent: #7aa2ff;
+  --pve-accent-strong: #9dbbff;
+  --pve-accent-soft: rgba(59, 118, 255, 0.16);
+  --pve-ok: var(--pve-dot);
   --pve-warn: #fbbf24;
   --pve-crit: #f87171;
 
-  --pve-bg: #0b0d10;
-  --pve-surface: #12151a;
-  --pve-surface-2: #1a1e25;
-  --pve-border: #232830;
-  --pve-text: #e6e8eb;
-  --pve-muted: #9aa1ab;
+  --pve-bg: #0b0e14;
+  --pve-surface: #131823;
+  --pve-surface-2: #1a2030;
+  --pve-border: #242b3a;
+  --pve-text: #e9ecf1;
+  --pve-muted: #98a2b3;
   --pve-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
 
-  --vp-c-bg-alt: #0e1014;
-  --vp-button-brand-text: #0b0d10;
-  --vp-button-brand-hover-bg: #ffffff;
-  --vp-button-brand-hover-border: #ffffff;
-  --vp-button-brand-hover-text: #0b0d10;
+  --vp-c-bg-alt: #0e121a;
+}
+
+/* Titre de la barre : le mot-symbole de la charte */
+.VPNavBarTitle .title {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.VPNavBarTitle .logo {
+  height: 30px;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.02em;
 }
 
 /* Barre de navigation opaque, sans flou */
@@ -111,11 +128,12 @@
 }
 
 .pve-hero-copy h1 {
-  margin: 16px 0 0;
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
-  line-height: 1.05;
-  font-weight: 650;
-  letter-spacing: -0.035em;
+  margin: 18px 0 0;
+  font-size: clamp(2.3rem, 5.4vw, 3.9rem);
+  line-height: 1.04;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
   color: var(--pve-text);
 }
 
@@ -135,7 +153,8 @@
   border-radius: 999px;
   border: 1px solid var(--pve-border);
   background: var(--pve-surface);
-  font-size: 0.82rem;
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.8rem;
   color: var(--pve-muted);
 }
 
@@ -144,8 +163,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--pve-ok);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pve-ok) 22%, transparent);
+  background: var(--pve-dot);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pve-dot) 24%, transparent);
 }
 
 .pve-actions {
@@ -159,13 +178,13 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 18px;
-  border-radius: 10px;
+  padding: 10px 20px;
+  border-radius: 999px;
   border: 1px solid var(--pve-border);
   background: var(--pve-surface);
   color: var(--pve-text) !important;
   font-size: 0.95rem;
-  font-weight: 550;
+  font-weight: 600;
   text-decoration: none !important;
   transition: background 0.15s ease, border-color 0.15s ease;
 }
@@ -175,13 +194,20 @@
 }
 
 .pve-btn.primary {
-  background: var(--pve-text);
-  border-color: var(--pve-text);
-  color: var(--pve-bg) !important;
+  background: var(--pve-blue-deep);
+  border-color: var(--pve-blue-deep);
+  color: #ffffff !important;
 }
 
 .pve-btn.primary:hover {
-  opacity: 0.9;
+  background: var(--pve-blue-deeper);
+  border-color: var(--pve-blue-deeper);
+}
+
+.pve-btn:focus-visible,
+.download-btn:focus-visible {
+  outline: 2px solid var(--pve-blue);
+  outline-offset: 2px;
 }
 
 .pve-shot-stage {
@@ -265,8 +291,10 @@
 
 .pve-eyebrow {
   display: block;
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   color: var(--pve-accent);
   margin-bottom: 8px;
 }
@@ -277,8 +305,8 @@
   border: 0 !important;
   font-size: clamp(1.5rem, 3vw, 2rem) !important;
   line-height: 1.2 !important;
-  font-weight: 650 !important;
-  letter-spacing: -0.025em;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em;
 }
 
 .pve-section-subtitle {
@@ -430,16 +458,21 @@
   border-radius: 8px;
   border: 1px solid var(--pve-border);
   font-size: 0.86rem;
-  font-weight: 550;
+  font-weight: 500;
   color: var(--pve-text) !important;
   text-decoration: none !important;
   transition: background 0.15s ease;
 }
 
 .download-btn.primary {
-  background: var(--pve-text);
-  border-color: var(--pve-text);
-  color: var(--pve-bg) !important;
+  background: var(--pve-blue-deep);
+  border-color: var(--pve-blue-deep);
+  color: #ffffff !important;
+}
+
+.download-btn.primary:hover {
+  background: var(--pve-blue-deeper);
+  border-color: var(--pve-blue-deeper);
 }
 
 .download-btn.secondary:hover {

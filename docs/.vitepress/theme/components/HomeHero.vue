@@ -10,10 +10,10 @@ const doc = (path: string) => withBase(fr ? `/fr${path}` : path)
   <section class="pve-hero">
     <div class="pve-hero-copy">
       <span class="pve-status-chip">
-        {{ fr ? 'Open source · MIT · Proxmox VE 8 et 9' : 'Open source · MIT · Proxmox VE 8 & 9' }}
+        {{ fr ? 'auto-hébergé · zéro télémétrie · MIT' : 'self-hosted · zero telemetry · MIT' }}
       </span>
       <h1>
-        {{ fr ? 'Votre homelab Proxmox, en un coup d’œil.' : 'Your Proxmox homelab, at a glance.' }}
+        {{ fr ? 'Tout votre Proxmox, sur tous vos écrans.' : 'All of your Proxmox, on every screen.' }}
       </h1>
       <p class="lead">
         {{
@@ -24,7 +24,7 @@ const doc = (path: string) => withBase(fr ? `/fr${path}` : path)
       </p>
       <div class="pve-actions">
         <a class="pve-btn primary" :href="doc('/guide/installation')">
-          {{ fr ? 'Installer sur Proxmox' : 'Install on Proxmox' }}
+          {{ fr ? 'Installer le serveur' : 'Install the server' }}
         </a>
         <a class="pve-btn" :href="withBase(fr ? '/fr/#telechargements' : '/#downloads')">
           {{ fr ? 'Télécharger les apps' : 'Download the apps' }}
