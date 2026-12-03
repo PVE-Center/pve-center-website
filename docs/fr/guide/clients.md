@@ -1,6 +1,6 @@
 # Clients Multi-Plateformes & Guides de Compilation
 
-PVE Command Center propose des applications clientes dédiées pour l’écosystème Apple, les ordinateurs Windows et Linux, les appareils Android et tout navigateur Web. Tous les clients partagent l’esthétique **Liquid Glass** & **Cider Studio**, intègrent un **Mode Démo**, supportent le **pilotage multi-nœuds Proxmox VE** et se connectent indifféremment en **HTTP LAN**, via **Bonjour mDNS** ou en **HTTPS Tailscale**.
+PVE Center propose des applications clientes dédiées pour l’écosystème Apple, les ordinateurs Windows et Linux, les appareils Android et tout navigateur Web. Tous les clients partagent l’esthétique **Liquid Glass** & **Cider Studio**, intègrent un **Mode Démo**, supportent le **pilotage multi-nœuds Proxmox VE** et se connectent indifféremment en **HTTP LAN**, via **Bonjour mDNS** ou en **HTTPS Tailscale**.
 
 ---
 
@@ -155,9 +155,9 @@ Le cœur client partagé (`pve-center-clients/src/lib/secureStorage.ts`, intégr
 
 ## Centre de Mises à Jour Unifié (`/api/updates/*`) {#update-center}
 
-Tous les clients PVE Command Center (PWA Web embarquée, applications Apple SwiftUI iOS/iPadOS/macOS/tvOS, Desktop Tauri v2 et Android Capacitor 8) embarquent l’onglet **Mises à jour** piloté par `POST /api/updates/check` et `POST /api/updates/run` :
+Tous les clients PVE Center (PWA Web embarquée, applications Apple SwiftUI iOS/iPadOS/macOS/tvOS, Desktop Tauri v2 et Android Capacitor 8) embarquent l’onglet **Mises à jour** piloté par `POST /api/updates/check` et `POST /api/updates/run` :
 
-- **PVE Command Center** : compare la version du serveur avec GitHub Releases et déclenche en **dernier** l’auto-mise à jour détachée (`git pull --ff-only && docker compose up -d --build`) afin que les étapes précédentes se terminent avant le redémarrage du conteneur ; le client Desktop Tauri v2 propose en plus sa mise à jour signée dans le même écran.
+- **PVE Center** : compare la version du serveur avec GitHub Releases et déclenche en **dernier** l’auto-mise à jour détachée (`git pull --ff-only && docker compose up -d --build`) afin que les étapes précédentes se terminent avant le redémarrage du conteneur ; le client Desktop Tauri v2 propose en plus sa mise à jour signée dans le même écran.
 - **Nœuds Proxmox VE** : interroge `/api2/json/nodes/{node}/apt/update` sur le cluster et exécute `apt-get dist-upgrade` en mode non-interactif via une clé SSH Ed25519 générée automatiquement (`config/id_ed25519_updates`).
 - **Conteneurs LXC & VMs QEMU** : détecte automatiquement `apt-get`, `apk` ou `dnf` dans les LXC (`pct exec`) et VMs QEMU (via QEMU Guest Agent `/agent/exec`).
 - **Piles Docker Compose** : découvre automatiquement les projets Compose actifs (`com.docker.compose.project.working_dir`) en complément de `updates.docker_targets` dans `config.yaml`, puis exécute `docker compose pull && docker compose up -d --remove-orphans`.

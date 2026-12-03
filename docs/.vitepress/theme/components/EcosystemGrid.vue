@@ -46,11 +46,11 @@ const repos = [
     name: 'PVE-Center/pve-center-website',
     roleEn: 'Showcase & Bilingual Docs Portal',
     roleFr: 'Vitrine & Portail de Documentation Bilingue',
-    stack: 'VitePress · Vue 3 · Liquid Glass CSS · GitHub Pages',
+    stack: 'VitePress · Vue 3 · GitHub Pages',
     descEn:
-      'Official EN/FR documentation, API & config.yaml reference, per-platform download hub, and interactive Cider accent theme preview.',
+      'Official EN/FR documentation, API & config.yaml reference, per-platform downloads, screenshots and the app catalog.',
     descFr:
-      'Documentation officielle EN/FR, référence API & config.yaml, hub de téléchargement multi-plateformes et aperçu interactif des thèmes Cider.',
+      'Documentation officielle EN/FR, référence API et config.yaml, téléchargements par plateforme, captures et catalogue d’applis.',
     url: 'https://github.com/PVE-Center/pve-center-website',
   },
 ]

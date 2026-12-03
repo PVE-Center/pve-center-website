@@ -1,6 +1,6 @@
 # Installation & Déploiement
 
-PVE Command Center (`pve-panel`) peut être déployé automatiquement via le script **`install.sh`** (recommandé sur hôte Proxmox VE ou serveur Linux/LXC) ou manuellement avec **Docker Compose**.
+PVE Center (`pve-panel`) peut être déployé automatiquement via le script **`install.sh`** (recommandé sur hôte Proxmox VE ou serveur Linux/LXC) ou manuellement avec **Docker Compose**.
 
 ## Option 1 — Installateur automatisé (`install.sh`)
 
@@ -112,7 +112,7 @@ En mode `bridge`, le trafic `tailscale serve` arrive depuis la passerelle Docker
 
 ## Configuration de Tailscale Serve SSO
 
-Pour exposer PVE Command Center en HTTPS sur votre Tailnet avec certificats automatiques et authentification par identité Tailscale :
+Pour exposer PVE Center en HTTPS sur votre Tailnet avec certificats automatiques et authentification par identité Tailscale :
 
 ```bash
 tailscale up --advertise-tags=tag:panel --hostname=pve-panel

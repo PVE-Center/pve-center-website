@@ -1,126 +1,63 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
 
-const props = withDefaults(
-  defineProps<{
-    lang?: 'en' | 'fr'
-  }>(),
+const props = withDefaults(defineProps<{ lang?: 'en' | 'fr' }>(), { lang: 'en' })
+const fr = props.lang === 'fr'
+
+const shots = [
   {
-    lang: 'en',
-  }
-)
+    src: '/screenshots/app-guest-dark.png',
+    kind: 'wide',
+    en: ['Guest sheet', 'History with lifecycle markers, snapshots, backups, tasks and configuration summary.'],
+    fr: ['Fiche invité', 'Historique avec repères de redémarrage, snapshots, sauvegardes, tâches et résumé de configuration.'],
+  },
+  {
+    src: '/screenshots/app-services-catalog-dark.png',
+    kind: 'wide',
+    en: ['Add a service', 'More than 80 homelab apps with port, health check and icon already set.'],
+    fr: ['Ajouter un service', 'Plus de 80 applis homelab avec port, sonde et icône déjà réglés.'],
+  },
+  {
+    src: '/screenshots/app-home-light.png',
+    kind: 'full',
+    en: ['Light theme', 'Same layout in light mode, with a choice of accent colors.'],
+    fr: ['Thème clair', 'La même interface en clair, avec plusieurs couleurs d’accent.'],
+  },
+  {
+    src: '/screenshots/app-mobile-home-dark.png',
+    kind: 'phone',
+    en: ['On the phone', 'Bottom tab bar and a home page built for one hand.'],
+    fr: ['Sur le téléphone', 'Barre d’onglets en bas et accueil pensé pour une main.'],
+  },
+  {
+    src: '/screenshots/app-mobile-guest-dark.png',
+    kind: 'phone',
+    en: ['Guest on mobile', 'Restart, snapshot or open the console from anywhere.'],
+    fr: ['Invité sur mobile', 'Redémarrer, prendre un snapshot ou ouvrir la console de partout.'],
+  },
+  {
+    src: '/screenshots/app-mobile-home-light.png',
+    kind: 'phone',
+    en: ['Light, on mobile', 'Follows your system appearance automatically.'],
+    fr: ['En clair, sur mobile', 'Suit automatiquement l’apparence du système.'],
+  },
+  {
+    src: '/screenshots/appletv-overview.png',
+    kind: 'phone',
+    en: ['Apple TV', 'A living-room dashboard with live alert banners.'],
+    fr: ['Apple TV', 'Un tableau de bord pour le salon avec alertes en direct.'],
+  },
+]
 </script>
 
 <template>
-  <div>
-    <div class="screenshot-grid">
-      <div class="glass-card screenshot-card">
-        <img
-          :src="withBase('/screenshots/iphone-onboarding.png')"
-          :alt="
-            props.lang === 'fr'
-              ? 'Assistant Onboarding iPhone en 4 étapes'
-              : 'iPhone 4-Step Onboarding Wizard'
-          "
-        />
-        <div class="screenshot-caption">
-          <strong>
-            {{
-              props.lang === 'fr'
-                ? 'Onboarding 4 étapes (iOS)'
-                : '4-Step Onboarding (iOS)'
-            }}
-          </strong>
-          <span>
-            {{
-              props.lang === 'fr'
-                ? 'Découverte Bonjour, QR Code pvecenter://, API Token & Mode Démo'
-                : 'Bonjour Discovery, QR Code pvecenter://, API Token & Demo Mode'
-            }}
-          </span>
-        </div>
-      </div>
-
-      <div class="glass-card screenshot-card">
-        <img
-          :src="withBase('/screenshots/iphone-demo-light.png')"
-          :alt="
-            props.lang === 'fr'
-              ? 'Tableau de bord iPhone en mode clair Liquid Glass'
-              : 'iPhone Dashboard in Light Liquid Glass Mode'
-          "
-        />
-        <div class="screenshot-caption">
-          <strong>
-            {{
-              props.lang === 'fr'
-                ? 'Vue Poste — Mode Clair'
-                : 'Cockpit Overview — Light Mode'
-            }}
-          </strong>
-          <span>
-            {{
-              props.lang === 'fr'
-                ? 'Liquid Glass lumineux, bannières d’attention & baie Proxmox'
-                : 'Luminous Liquid Glass, attention banners & Proxmox rack matrix'
-            }}
-          </span>
-        </div>
-      </div>
-
-      <div class="glass-card screenshot-card">
-        <img
-          :src="withBase('/screenshots/iphone-demo-dark.png')"
-          :alt="
-            props.lang === 'fr'
-              ? 'Tableau de bord iPhone en mode sombre Obsidian'
-              : 'iPhone Dashboard in Obsidian Dark Mode'
-          "
-        />
-        <div class="screenshot-caption">
-          <strong>
-            {{
-              props.lang === 'fr'
-                ? 'Vue Poste — Mode Sombre'
-                : 'Cockpit Overview — Dark Mode'
-            }}
-          </strong>
-          <span>
-            {{
-              props.lang === 'fr'
-                ? 'Thème Obsidian, états LXC/VM en direct & baies disques'
-                : 'Obsidian theme, live LXC/VM badges & disk bay telemetry'
-            }}
-          </span>
-        </div>
-      </div>
-    </div>
-
-    <div class="glass-card screenshot-tv">
-      <img
-        :src="withBase('/screenshots/appletv-overview.png')"
-        :alt="
-          props.lang === 'fr'
-            ? 'PVE Center sur Apple TV 4K (tvOS 27)'
-            : 'PVE Center on Apple TV 4K (tvOS 27)'
-        "
-      />
-      <div class="screenshot-caption" style="margin-top: 0.9rem;">
-        <strong>
-          {{
-            props.lang === 'fr'
-              ? 'Apple TV 4K (tvOS 27) — Expérience 10-foot UI native'
-              : 'Apple TV 4K (tvOS 27) — Native 10-Foot UI Experience'
-          }}
-        </strong>
-        <span>
-          {{
-            props.lang === 'fr'
-              ? 'Focus Engine sombre haute lisibilité, alertes temps réel WebSocket et appairage PIN chiffré P-256 ECDH depuis l’iPhone.'
-              : 'High-contrast dark glass Focus Engine, live WebSocket alert banners, and P-256 ECDH encrypted PIN pairing from iPhone.'
-          }}
-        </span>
-      </div>
-    </div>
+  <div class="pve-gallery">
+    <figure v-for="shot in shots" :key="shot.src" :class="shot.kind">
+      <img :src="withBase(shot.src)" :alt="fr ? shot.fr[0] : shot.en[0]" loading="lazy" />
+      <figcaption>
+        <strong>{{ fr ? shot.fr[0] : shot.en[0] }}</strong>
+        {{ fr ? shot.fr[1] : shot.en[1] }}
+      </figcaption>
+    </figure>
   </div>
 </template>

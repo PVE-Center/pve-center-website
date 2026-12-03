@@ -1,6 +1,6 @@
 # Architecture & Security
 
-PVE Command Center separates its stateful **FastAPI control plane** (`pve-panel`) from its reactive **Web PWA**, **Apple Swift 6 native apps**, and **Tauri / Capacitor clients** via typed REST APIs, real-time WebSocket/SSE streams, and local mDNS announcements.
+PVE Center separates its stateful **FastAPI control plane** (`pve-panel`) from its reactive **Web PWA**, **Apple Swift 6 native apps**, and **Tauri / Capacitor clients** via typed REST APIs, real-time WebSocket/SSE streams, and local mDNS announcements.
 
 ## System Topology
 

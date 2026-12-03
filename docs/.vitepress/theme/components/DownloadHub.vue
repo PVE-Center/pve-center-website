@@ -119,9 +119,9 @@ const platforms: PlatformItem[] = [
     tech: 'Capacitor 8 · React 19 PWA',
     formats: ['.apk', 'Gradle'],
     descEn:
-      'Native Android wrapper with Capacitor HTTP, LAN cleartext support for local Proxmox subnets, and full Liquid Glass responsive touch UI.',
+      'Android app (Capacitor) with the same interface as the web, native HTTP and support for plain-HTTP LAN addresses.',
     descFr:
-      'Application Android Capacitor 8 avec CapacitorHttp, trafic LAN HTTP local autorisé et interface tactile Liquid Glass complète.',
+      'Application Android (Capacitor) avec la même interface que le web, HTTP natif et accès aux adresses LAN en HTTP.',
     primaryLabelEn: 'Download APK',
     primaryLabelFr: 'Télécharger APK',
     primaryHref: 'https://github.com/PVE-Center/pve-center-clients/releases',

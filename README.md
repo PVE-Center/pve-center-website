@@ -1,15 +1,15 @@
 [English](README.md) | [Français](README.fr.md)
 
 <div align="center">
-  <img src="docs/public/icon-192.png" width="96" height="96" alt="PVE Command Center Logo" />
-  <h1>PVE Command Center — Website & Documentation Portal</h1>
+  <img src="docs/public/icon-192.png" width="96" height="96" alt="PVE Center Logo" />
+  <h1>PVE Center — Website & Documentation Portal</h1>
   <p>
-    <strong>Official VitePress showcase, multi-platform download hub, and bilingual (EN / FR) technical documentation for the PVE Command Center ecosystem.</strong>
+    <strong>Official VitePress showcase, multi-platform download hub, and bilingual (EN / FR) technical documentation for the PVE Center ecosystem.</strong>
   </p>
   <p>
-    <a href="https://pve-center.github.io/pve-center-website/"><img src="https://img.shields.io/badge/Docs-VitePress%201.x-06B6D4?style=flat-square&logo=vitepress&logoColor=white" alt="VitePress Docs" /></a>
-    <img src="https://img.shields.io/badge/Languages-English%20%7C%20Fran%C3%A7ais-6366F1?style=flat-square" alt="Bilingual EN FR" />
-    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-10B981?style=flat-square" alt="MIT License" /></a>
+    <a href="https://pve-center.github.io/pve-center-website/"><img src="https://img.shields.io/badge/Docs-VitePress%201.x-3B76FF?style=flat-square&labelColor=0B0E14&logo=vitepress&logoColor=white" alt="VitePress Docs" /></a>
+    <img src="https://img.shields.io/badge/Languages-English%20%7C%20Fran%C3%A7ais-3B76FF?style=flat-square&labelColor=0B0E14" alt="Bilingual EN FR" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-3B76FF?style=flat-square&labelColor=0B0E14" alt="MIT License" /></a>
   </p>
 </div>
 
@@ -17,7 +17,7 @@
 
 ## ✨ What This Repository Provides
 
-- **Landing Pages (`docs/index.md`, `docs/fr/index.md`)**: Liquid Glass & Cider Studio showcase featuring interactive accent theme previews (6 themes), the 28-brand Homelab Icon Catalog, real Apple & tvOS screenshots, and a **Per-Platform Download Hub** for macOS, iOS/iPadOS, Apple TV (`tvOS`), Windows, Linux, Android, and Proxmox LXC/Docker.
+- **Landing Pages (`docs/index.md`, `docs/fr/index.md`)**: Product showcase built on the PVE Center brand (IBM Plex, flat console theme) with real screenshots from Demo Mode, the 80+ app service catalog, and a **Per-Platform Download Hub** for macOS, iOS/iPadOS, Apple TV (`tvOS`), Windows, Linux, Android, and Proxmox LXC/Docker.
 - **Complete Bilingual Documentation (`EN` at `/` and `FR` at `/fr/`)**:
   - Getting Started & 4-Repo Ecosystem Overview (`guide/getting-started.md`)
   - Installation & Deployment (`install.sh`, Docker Compose `host`/`bridge`, Tailscale Serve SSO, Bonjour mDNS) (`guide/installation.md`)

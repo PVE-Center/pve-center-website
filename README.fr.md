@@ -1,15 +1,15 @@
 [English](README.md) | [Français](README.fr.md)
 
 <div align="center">
-  <img src="docs/public/icon-192.png" width="96" height="96" alt="Logo PVE Command Center" />
-  <h1>PVE Command Center — Site Vitrine & Documentation</h1>
+  <img src="docs/public/icon-192.png" width="96" height="96" alt="Logo PVE Center" />
+  <h1>PVE Center — Site Vitrine & Documentation</h1>
   <p>
-    <strong>Portail officiel VitePress, hub de téléchargement multi-plateformes et documentation technique bilingue (FR / EN) de l’écosystème PVE Command Center.</strong>
+    <strong>Portail officiel VitePress, hub de téléchargement multi-plateformes et documentation technique bilingue (FR / EN) de l’écosystème PVE Center.</strong>
   </p>
   <p>
-    <a href="https://pve-center.github.io/pve-center-website/fr/"><img src="https://img.shields.io/badge/Docs-VitePress%201.x-06B6D4?style=flat-square&logo=vitepress&logoColor=white" alt="Documentation VitePress" /></a>
-    <img src="https://img.shields.io/badge/Langues-Fran%C3%A7ais%20%7C%20English-6366F1?style=flat-square" alt="Bilingue FR EN" />
-    <a href="LICENSE"><img src="https://img.shields.io/badge/Licence-MIT-10B981?style=flat-square" alt="Licence MIT" /></a>
+    <a href="https://pve-center.github.io/pve-center-website/fr/"><img src="https://img.shields.io/badge/Docs-VitePress%201.x-3B76FF?style=flat-square&labelColor=0B0E14&logo=vitepress&logoColor=white" alt="Documentation VitePress" /></a>
+    <img src="https://img.shields.io/badge/Langues-Fran%C3%A7ais%20%7C%20English-3B76FF?style=flat-square&labelColor=0B0E14" alt="Bilingue FR EN" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/Licence-MIT-3B76FF?style=flat-square&labelColor=0B0E14" alt="Licence MIT" /></a>
   </p>
 </div>
 

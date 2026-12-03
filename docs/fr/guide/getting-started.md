@@ -1,6 +1,6 @@
 # Bien démarrer
 
-**PVE Command Center** (**PVE Center**) est un cockpit d’exploitation temps réel pour **Proxmox VE**, le stockage **SMART / MergerFS**, les services **médias & \*arr**, la supervision de services personnalisés et les **alertes multi-canaux** — articulé autour d’un serveur FastAPI léger et de clients natifs multi-plateformes.
+**PVE Center** (**PVE Center**) est un cockpit d’exploitation temps réel pour **Proxmox VE**, le stockage **SMART / MergerFS**, les services **médias & \*arr**, la supervision de services personnalisés et les **alertes multi-canaux** — articulé autour d’un serveur FastAPI léger et de clients natifs multi-plateformes.
 
 ## Fonctionnalités principales
 
@@ -13,14 +13,14 @@
 
 ## L’écosystème en 4 dépôts
 
-PVE Command Center est structuré en quatre dépôts open-source distincts sous licence MIT :
+PVE Center est structuré en quatre dépôts open-source distincts sous licence MIT :
 
 | Dépôt | Rôle | Stack technique |
 |---|---|---|
 | [`PVE-Center/pve-panel`](https://github.com/PVE-Center/pve-panel) | Serveur FastAPI, Web PWA embarquée, Docker et installateur Proxmox LXC | Python 3.12, FastAPI, SQLite WAL, React 19, Vite 6, Tailwind CSS |
 | [`PVE-Center/pve-center-apple`](https://github.com/PVE-Center/pve-center-apple) | App Apple universelle native (iPhone, iPad, Mac & Apple TV `tvOS 27.0`) | Swift 6, SwiftUI, SwiftData, Keychain, Swift Charts, CryptoKit, Network.framework |
 | [`PVE-Center/pve-center-clients`](https://github.com/PVE-Center/pve-center-clients) | Clients Desktop & Mobile basés sur l’UI React 19 | Tauri v2 (Rust + System Tray) Windows/Linux, Capacitor 8 Android |
-| [`PVE-Center/pve-center-website`](https://github.com/PVE-Center/pve-center-website) | Vitrine vitale, hub de téléchargements et documentation bilingue EN/FR | VitePress 1.x, Vue 3, Liquid Glass CSS |
+| [`PVE-Center/pve-center-website`](https://github.com/PVE-Center/pve-center-website) | Vitrine vitale, hub de téléchargements et documentation bilingue EN/FR | VitePress 1.x, Vue 3, IBM Plex |
 
 ## Prérequis
 
